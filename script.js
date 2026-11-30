@@ -63,8 +63,7 @@ if (typeof document !== "undefined" && typeof questions !== "undefined") {
   function getCorrectIndex(q) {
     return typeof q.answer === "number" ? q.answer : q.options.indexOf(q.answer);
   }
-
-  function renderQuestion() {
+function renderQuestion() {
     const currentQ = questions[currentIndex];
     const total = questions.length;
 
@@ -100,7 +99,7 @@ if (typeof document !== "undefined" && typeof questions !== "undefined") {
     });
   }
 
-  function handleSelect(selectedIdx) {
+  function handleAnswer(selectedIdx) {
     const currentQ = questions[currentIndex];
     const correctIdx = getCorrectIndex(currentQ);
     userAnswers[currentIndex] = selectedIdx;
@@ -118,14 +117,17 @@ if (typeof document !== "undefined" && typeof questions !== "undefined") {
       feedbackText.textContent = "Correct!";
       feedbackText.style.color = "#34d399";
     } else {
-      feedbackText.textContent = `Incorrect — Answer: ${currentQ.options[correctIdx]}`;
+      const correctLabel =
+        correctIdx >= 0 && currentQ.options[correctIdx] !== undefined
+          ? currentQ.options[correctIdx]
+          : "N/A";
+      feedbackText.textContent = `Incorrect — Answer: ${correctLabel}`;
       feedbackText.style.color = "#f87171";
     }
 
     liveScore.textContent = `Score: ${calculateScore(questions, userAnswers)}`;
     nextBtn.disabled = false;
   }
-
   function showResults() {
     const finalScore = calculateScore(questions, userAnswers);
     const total = questions.length;
