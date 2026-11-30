@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="quiz-app">
+    <header class="quiz-header">
+      <h1>QuizSphere</h1>
+      <p id="progress-text">Question 1</p>
+    </header>
+
+    <section id="quiz-container" class="quiz-body">
+      <h2 id="question-text">Loading question...</h2>
+      <div id="options-container" class="options-list"></div>
+      <div class="quiz-footer">
+        <span id="score-text">Score: 0</span>
+        <button id="next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <section id="result-container" class="result-box" hidden>
+      <h2>Quiz Complete!</h2>
+      <p id="final-score-text"></p>
+      <button id="restart-btn" type="button">Play Again</button>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
