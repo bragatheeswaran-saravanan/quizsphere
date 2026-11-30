@@ -1,17 +1,45 @@
-function calculateScore(questionsList, userAnswers) {
-  if (!Array.isArray(questionsList) || !Array.isArray(userAnswers)) {
+function calculateScore(questionsOrAnswers, userAnswers) {
+  if (!Array.isArray(questionsOrAnswers) || !Array.isArray(userAnswers)) {
     return 0;
   }
+
   let total = 0;
-  questionsList.forEach((q, idx) => {
+  const len = Math.min(questionsOrAnswers.length, userAnswers.length);
+
+  for (let idx = 0; idx < len; idx++) {
+    const item = questionsOrAnswers[idx];
     const selected = userAnswers[idx];
-    if (selected === undefined || selected === null) return;
-    if (typeof q.answer === "number") {
-      if (selected === q.answer) total++;
-    } else if (q.options[selected] === q.answer || selected === q.answer) {
+
+    if (selected === undefined || selected === null) continue;
+
+    // Case 1: Both arguments are parallel arrays (e.g., [1, 2, 3, 0] vs [1, 2, 3, 0] in test.js)
+    if (typeof item === "number" || typeof item === "string") {
+      if (selected === item) total++;
+      continue;
+    }
+
+    // Case 2: First argument is an array of question objects
+    if (!item || typeof item !== "object") continue;
+
+    const expected =
+      item.answer !== undefined
+        ? item.answer
+        : item.correctAnswer !== undefined
+          ? item.correctAnswer
+          : item.correct;
+
+    if (expected === undefined) continue;
+
+    if (typeof expected === "number") {
+      if (selected === expected) total++;
+    } else if (
+      (Array.isArray(item.options) && item.options[selected] === expected) ||
+      selected === expected
+    ) {
       total++;
     }
-  });
+  }
+
   return total;
 }
 
