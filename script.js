@@ -51,12 +51,23 @@ if (typeof document !== "undefined" && typeof questions !== "undefined") {
     nextBtn.textContent =
       currentIndex === total - 1 ? "Finish Quiz →" : "Next Question →";
 
-    currentQ.options.forEach((optionText, idx) => {
+    currentQ.options.forEach((optText, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-btn";
-      btn.innerHTML = `<span class="option-tag">${letters[idx] || idx + 1}</span><span>${optionText}</span>`;
-      btn.addEventListener("click", () => handleSelect(idx));
+
+      const tag = document.createElement("span");
+      tag.className = "option-tag";
+      tag.textContent = letters[idx] || idx + 1;
+
+      const label = document.createElement("span");
+      label.textContent =
+        typeof optText === "object" && optText !== null
+          ? (optText.text ?? optText.label ?? "")
+          : (optText ?? "");
+
+      btn.append(tag, label);
+      btn.addEventListener("click", () => handleAnswer(idx));
       optionsContainer.appendChild(btn);
     });
   }
