@@ -3,29 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuizSphere</title>
+  <title>QuizSphere — Interactive Quiz</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="quiz-app">
-    <header class="quiz-header">
-      <h1>QuizSphere</h1>
-      <p id="progress-text">Question 1</p>
+  <main class="app-wrapper">
+    <header class="brand-header">
+      <div class="brand-badge">QuizSphere</div>
+      <p class="brand-subtitle">Test your knowledge across coding &amp; quantitative aptitude</p>
     </header>
 
-    <section id="quiz-container" class="quiz-body">
-      <h2 id="question-text">Loading question...</h2>
-      <div id="options-container" class="options-list"></div>
-      <div class="quiz-footer">
-        <span id="score-text">Score: 0</span>
-        <button id="next-btn" type="button" disabled>Next</button>
+    <!-- Active Quiz Card -->
+    <section id="quiz-card" class="card" aria-live="polite">
+      <div class="hud">
+        <span id="question-counter" class="pill">Question 1 of 10</span>
+        <span id="live-score" class="pill pill-accent">Score: 0</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text">Loading question...</h2>
+
+      <div id="options-container" class="options-grid"></div>
+
+      <div class="card-footer">
+        <p id="feedback-text" class="feedback-text"></p>
+        <button id="next-btn" class="btn btn-primary" disabled>Next Question →</button>
       </div>
     </section>
 
-    <section id="result-container" class="result-box" hidden>
-      <h2>Quiz Complete!</h2>
-      <p id="final-score-text"></p>
-      <button id="restart-btn" type="button">Play Again</button>
+    <!-- Results Card -->
+    <section id="result-card" class="card hidden">
+      <div class="result-badge">Quiz Complete</div>
+      <h2 id="result-title" class="result-title">Great Effort!</h2>
+      <p id="final-score-text" class="final-score">You scored 0 out of 0</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-label">Accuracy</span>
+          <span id="accuracy-value" class="stat-value">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Best Score</span>
+          <span id="best-score-value" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <button id="restart-btn" class="btn btn-primary btn-full">Restart Quiz</button>
     </section>
   </main>
 
